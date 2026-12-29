@@ -6,6 +6,8 @@ manifest:
       url-base: https://github.com/MeowCatpawkittie
     - name: caksoylar  # <-- new entry
       url-base: https://github.com/caksoylar  
+    - name: zettaface
+      url-base: https://github.com/zettaface
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -17,5 +19,8 @@ manifest:
     - name: zmk-rgbled-widget  # <-- new entry
       remote: caksoylar
       revision: e9472d6c59b8e901753dfa6c337c1b24cb70f571
+    - name: zmk-input-processor-keybind
+      remote: zettaface
+      revision: 64303bd3932bfa7f49261fc6d0c9a3fdd06f8271 # main (2025-07-24)
   self:
     path: config

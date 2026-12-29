@@ -1,4 +1,7 @@
 #include "Orbee.dtsi"
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <input/processors.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -15,10 +18,38 @@
 };
 
 / {
+    /* レイヤー7 (Ball-Scroll) 専用のトラックボール4方向キーバインド変換プロセッサ */
+    zip_ball_scroll_keybind: zip_ball_scroll_keybind {
+        compatible = "zmk,input-processor-keybind";
+        #input-processor-cells = <0>;
+        mode = <1>;                    /* 4方向モード（斜め同時発火を防止） */
+        /* 配列順: [0]dx>0(右), [1]dx<0(左), [2]dy<0(上), [3]dy>0(下) */
+        bindings = <&kp LG(LC(RIGHT))>,
+                   <&kp LG(LC(LEFT))>,
+                   <&kp LG(TAB)>,
+                   <&kp LA(LC(TAB))>;
+        tick = <50>;                   /* 1発火あたりの必要移動量（CPI=400向け初期値） */
+        threshold = <5>;               /* 微小ノイズ除去（PMW3610_MOVEMENT_THRESHOLDと同値） */
+        max_pending_activations = <1>; /* 1回のフリックでの連続暴発を防止 */
+        tap-ms = <20>;                 /* 修飾キー付きショートカットの安定押下時間 */
+        wait-ms = <200>;               /* 発火後のクールダウン（2発目誤爆防止） */
+    };
+
     trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
 
+        /* ZMK v0.3.0 (Issue #2967) 回避のため 2段オーバーライド構成を採用 */
+        ball_scroll_keybind {
+            layers = <7>;
+            input-processors = <&zip_ball_scroll_keybind>;
+            process-next;
+        };
+
+        ball_scroll_prevent_move {
+            layers = <7>;
+            input-processors = <&zip_xy_scaler 0 1>;
+        };
     };
 };
 
