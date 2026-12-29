@@ -28,11 +28,11 @@
                    <&kp LG(LC(LEFT))>,
                    <&kp LG(TAB)>,
                    <&kp LA(LC(TAB))>;
-        tick = <50>;                   /* 1発火あたりの必要移動量（CPI=400向け初期値） */
-        threshold = <5>;               /* 微小ノイズ除去（PMW3610_MOVEMENT_THRESHOLDと同値） */
+        tick = <65>;                   /* 1発火あたりの必要移動量（約4.1mm @ CPI=400。threshold=0化に伴う過敏・連発防止） */
+        threshold = <0>;               /* 0必須: 横移動時のsync=trueパケット破棄を防止し4方向判定を安定化 */
         max_pending_activations = <1>; /* 1回のフリックでの連続暴発を防止 */
-        tap-ms = <20>;                 /* 修飾キー付きショートカットの安定押下時間 */
-        wait-ms = <200>;               /* 発火後のクールダウン（2発目誤爆防止） */
+        tap-ms = <15>;                 /* 2発目蓄積窓を短縮しつつ修飾キー付きショートカットを安定押下 */
+        wait-ms = <250>;               /* 発火後のクールダウン（2発目誤爆防止） */
     };
 
     trackball_listener {
